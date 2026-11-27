@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Energy Monitor</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  color: #35d6a0;
+  font-size: 27px;
+}
+
+header p {
+  color: #aab5c5;
+  margin-top: 10px;
+}
+
+.status {
+  text-align: center;
+  margin: 15px;
+  color: #35d6a0;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.card {
+  background: #1d293b;
+  padding: 22px 12px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid #344258;
+}
+
+.card h3 {
+  color: #aab5c5;
+  font-size: 14px;
+}
+
+.value {
+  font-size: 27px;
+  color: #35d6a0;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.unit {
+  font-size: 13px;
+  color: #aab5c5;
+}
+
+.bill {
+  max-width: 750px;
+  margin: 20px auto;
+  background: #1d293b;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.bill h2 {
+  color: #35d6a0;
+  margin-bottom: 12px;
+}
+
+.buttons {
+  text-align: center;
+  margin: 25px;
+}
+
+button {
+  background: #35d6a0;
+  color: #101827;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #8995a8;
+  font-size: 12px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ Smart Energy Monitor</h1>
+  <p>Intelligent Electricity Monitoring System</p>
+</header>
+
+<div class="status" id="status">
+  ● Monitoring Running (Demo)
+</div>
+
+<div class="dashboard">
+
+  <div class="card">
+    <h3>Voltage</h3>
+    <div class="value" id="voltage">230</div>
+    <span class="unit">Volts (V)</span>
+  </div>
+
+  <div class="card">
+    <h3>Current</h3>
+    <div class="value" id="current">2.5</div>
+    <span class="unit">Amperes (A)</span>
+  </div>
+
+  <div class="card">
+    <h3>Power</h3>
+    <div class="value" id="power">575</div>
+    <span class="unit">Watts (W)</span>
+  </div>
+
+  <div class="card">
+    <h3>Energy</h3>
+    <div class="value" id="energy">0.00000</div>
+    <span class="unit">kWh</span>
+  </div>
+
+</div>
+
+<div class="bill">
+  <h2>Electricity Bill</h2>
+  <p>Estimated Cost</p>
+  <div class="value">
+    ₹<span id="bill">0.00</span>
+  </div>
+  <p class="unit">Demo rate: ₹8 per unit</p>
+</div>
+
+<div class="buttons">
+  <button onclick="toggleMonitoring()" id="btn">
+    Stop Monitoring
+  </button>
+</div>
+
+<footer>
+  Smart Energy Monitor | Electrical Engineering Project
+  <br>
+  Demo readings only — not connected to real sensors.
+</footer>
+
+<script>
+let running = true;
+let energy = 0;
+let timer;
+
+function updateMonitor() {
+  let voltage = 230;
+  let current = (1 + Math.random() * 2).toFixed(2);
+  let power = Math.round(voltage * current);
+
+  energy += power / 1000 / 3600;
+
+  document.getElementById("voltage").innerText = voltage;
+  document.getElementById("current").innerText = current;
+  document.getElementById("power").innerText = power;
+  document.getElementById("energy").innerText =
+    energy.toFixed(5);
+
+  document.getElementById("bill").innerText =
+    (energy * 8).toFixed(4);
+}
+
+function startMonitoring() {
+  updateMonitor();
+  timer = setInterval(updateMonitor, 1000);
+}
+
+function toggleMonitoring() {
+  let button = document.getElementById("btn");
+  let status = document.getElementById("status");
+
+  if (running) {
+    clearInterval(timer);
+    running = false;
+    button.innerText = "Start Monitoring";
+    status.innerText = "● Monitoring Paused";
+  } else {
+    running = true;
+    button.innerText = "Stop Monitoring";
+    status.innerText = "● Monitoring Running (Demo)";
+    startMonitoring();
+  }
+}
+
+startMonitoring();
+</script>
+
+</body>
+</html>
