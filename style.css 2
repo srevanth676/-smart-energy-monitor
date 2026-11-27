@@ -1,0 +1,104 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  color: #35d6a0;
+  font-size: 27px;
+}
+
+header p {
+  color: #aab5c5;
+  margin-top: 10px;
+}
+
+.status {
+  text-align: center;
+  margin: 15px;
+  color: #35d6a0;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.card {
+  background: #1d293b;
+  padding: 22px 12px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid #344258;
+}
+
+.card h3 {
+  color: #aab5c5;
+  font-size: 14px;
+}
+
+.value {
+  font-size: 27px;
+  color: #35d6a0;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.unit {
+  font-size: 13px;
+  color: #aab5c5;
+}
+
+.bill {
+  max-width: 750px;
+  margin: 20px auto;
+  background: #1d293b;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.bill h2 {
+  color: #35d6a0;
+  margin-bottom: 12px;
+}
+
+.buttons {
+  text-align: center;
+  margin: 25px;
+}
+
+button {
+  background: #35d6a0;
+  color: #101827;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #8995a8;
+  font-size: 12px;
+  margin-top: 30px;
+}
